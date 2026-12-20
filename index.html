@@ -10258,7 +10258,6 @@ Backed by: Solana</p>
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed.SITE_FONT) SITE_FONT = parsed.SITE_FONT;
-        if (parsed.SITE_THEME) SITE_THEME = { ...SITE_THEME, ...parsed.SITE_THEME };
         if (parsed.CONTACT_DATA) CONTACT_DATA = { ...CONTACT_DATA, ...parsed.CONTACT_DATA };
         if (parsed.ABOUT_DATA) ABOUT_DATA = { ...ABOUT_DATA, ...parsed.ABOUT_DATA };
         if (parsed.SHOWREEL) SHOWREEL = parsed.SHOWREEL;
