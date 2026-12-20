@@ -11823,10 +11823,10 @@ Backed by: Solana</p>
       animationLoop();
     }
 
-    if (document.readyState === 'complete') {
-      initPortfolioApp();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortfolioApp);
     } else {
-      window.addEventListener('load', initPortfolioApp);
+      initPortfolioApp();
     }
 
     // =========================================================================
@@ -13846,10 +13846,10 @@ Backed by: Solana</p>
       animationLoop();
     }
 
-    if (document.readyState === 'complete') {
-      initPortfolioApp();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortfolioApp);
     } else {
-      window.addEventListener('load', initPortfolioApp);
+      initPortfolioApp();
     }
   </script>
 
