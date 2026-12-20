@@ -11797,38 +11797,7 @@ Backed by: Solana</p>
       });
     })();
 
-    
-    function initPortfolioApp() {
-      loadStudioDraft();
-      try {
-        const savedVisitorTheme = localStorage.getItem(VISITOR_THEME_STORAGE_KEY);
-        if (savedVisitorTheme && THEME_PRESETS[savedVisitorTheme]) {
-          SITE_THEME = {
-            ...THEME_PRESETS[savedVisitorTheme],
-            glassBlur: SITE_THEME.glassBlur,
-            glassOpacity: SITE_THEME.glassOpacity,
-            chromeBlur: SITE_THEME.chromeBlur,
-            chromeOpacity: SITE_THEME.chromeOpacity
-          };
-        }
-      } catch (e) {}
-      applySiteFont(SITE_FONT, false);
-      applySiteTheme(SITE_THEME, false);
-      syncProjectCounts();
-      renderHeroShowreel();
-      renderPortfolio();
-      renderStartProjectSection();
-      hydrateVimeoThumbnails();
-      syncRouteFromHash();
-      animationLoop();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initPortfolioApp);
-    } else {
-      initPortfolioApp();
-    }
-
+  
     // =========================================================================
     // INTERACTIVE OS 98 DESKTOP WINDOW MANAGER
     // =========================================================================
