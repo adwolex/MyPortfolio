@@ -977,7 +977,7 @@
 <script>
   (function() {
     try {
-      var saved = localStorage.getItem('VISITOR_THEME_STORAGE_KEY');
+      var saved = localStorage.getItem('adwolex_visitor_theme');
       if (!saved || saved === 'os98') {
         document.documentElement.classList.add('theme-os98');
       }
@@ -9887,6 +9887,7 @@
                   <img
                     data-thumb-img="${project.id}"
                     src="${initialThumb}"
+                    loading="lazy"
                     onerror="handleCardThumbError(this, '${project.id}')"
                     onload="handleCardThumbLoad(this, '${project.id}')"
                     alt="${project.title}"
@@ -9900,7 +9901,7 @@
                         src="${effectiveHover}"
                         muted
                         playsinline
-                        preload="metadata"
+                        preload="none"
                         class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300"
                       ></video>
                     ` : `
@@ -10916,6 +10917,7 @@
             data-raw-src="${plate.src}"
             src="${effectiveSrc}"
             alt="${plate.caption}"
+            loading="lazy"
             onerror="handlePlateImgError(this)"
             onload="this.classList.remove('hidden');const c=document.querySelector('[data-plate-canvas=\\'${plate.id}\\']');if(c)c.classList.add('hidden');"
             class="hidden w-full h-full object-cover transition-transform duration-700 ease-gallery group-hover:scale-[1.02]"
@@ -11467,7 +11469,6 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed.SITE_FONT) SITE_FONT = parsed.SITE_FONT;
-        if (parsed.SITE_THEME) SITE_THEME = { ...SITE_THEME, ...parsed.SITE_THEME };
         if (parsed.CONTACT_DATA) CONTACT_DATA = { ...CONTACT_DATA, ...parsed.CONTACT_DATA };
         if (parsed.ABOUT_DATA) ABOUT_DATA = { ...ABOUT_DATA, ...parsed.ABOUT_DATA };
         if (parsed.SHOWREEL) SHOWREEL = parsed.SHOWREEL;
@@ -13006,38 +13007,7 @@
       });
     })();
 
-    
-    function initPortfolioApp() {
-      loadStudioDraft();
-      try {
-        const savedVisitorTheme = localStorage.getItem(VISITOR_THEME_STORAGE_KEY);
-        if (savedVisitorTheme && THEME_PRESETS[savedVisitorTheme]) {
-          SITE_THEME = {
-            ...THEME_PRESETS[savedVisitorTheme],
-            glassBlur: SITE_THEME.glassBlur,
-            glassOpacity: SITE_THEME.glassOpacity,
-            chromeBlur: SITE_THEME.chromeBlur,
-            chromeOpacity: SITE_THEME.chromeOpacity
-          };
-        }
-      } catch (e) {}
-      applySiteFont(SITE_FONT, false);
-      applySiteTheme(SITE_THEME, false);
-      syncProjectCounts();
-      renderHeroShowreel();
-      renderPortfolio();
-      renderStartProjectSection();
-      hydrateVimeoThumbnails();
-      syncRouteFromHash();
-      animationLoop();
-    }
-
-    if (document.readyState === 'complete') {
-      initPortfolioApp();
-    } else {
-      window.addEventListener('load', initPortfolioApp);
-    }
-
+  
     // =========================================================================
     // INTERACTIVE OS 98 DESKTOP WINDOW MANAGER
     // =========================================================================
@@ -13813,10 +13783,10 @@
                       <div data-os98-case="${p.id}" class="os98-work-card os98-bevel-out p-1.5 cursor-pointer hover:bg-[#DFDFDF] flex flex-col">
                         <div class="relative aspect-[4/3] w-full os98-bevel-in !bg-[#111114] overflow-hidden mb-1.5">
                           <canvas data-os98-canvas="${p.id}" data-os98-preset="${p.motionPreset || 'kineticCore'}" data-os98-hue="${p.accentHue || '#A78BFA'}" class="w-full h-full block ${p.locked ? 'blur-md opacity-50' : ''}"></canvas>
-                          <img src="${getEffectiveAssetSrc(p.thumbnail)}" alt="${p.title}" onload="this.classList.remove('hidden');const c=this.parentElement.querySelector('canvas');if(c)c.classList.add('hidden');" onerror="this.classList.add('hidden')" class="hidden absolute inset-0 w-full h-full object-cover ${p.locked ? 'blur-md scale-110 opacity-50' : ''}">
+                          <img src="${getEffectiveAssetSrc(p.thumbnail)}" alt="${p.title}" onload="this.classList.remove('hidden');const c=this.parentElement.querySelector('canvas');if(c)c.classList.add('hidden');" loading="lazy" onerror="this.classList.add('hidden')" class="hidden absolute inset-0 w-full h-full object-cover ${p.locked ? 'blur-md scale-110 opacity-50' : ''}">
                           ${!p.locked && p.hoverGif ? (
                             isVideoUrl(p.hoverGif)
-                              ? `<video data-os98-hover-video="${p.id}" src="${getEffectiveAssetSrc(p.hoverGif)}" muted playsinline preload="metadata" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none"></video>`
+                              ? `<video data-os98-hover-video="${p.id}" src="${getEffectiveAssetSrc(p.hoverGif)}" muted playsinline preload="none" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none"></video>`
                               : `<img data-os98-hover-img="${p.id}" src="${getEffectiveAssetSrc(p.hoverGif)}" alt="${p.title} motion preview" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none">`
                           ) : ''}
                           <span class="absolute top-1 left-1 px-1 bg-[#000080] text-white font-mono text-[9px]">${String(i + 1).padStart(2, '0')}</span>
@@ -15055,10 +15025,10 @@
       animationLoop();
     }
 
-    if (document.readyState === 'complete') {
-      initPortfolioApp();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortfolioApp);
     } else {
-      window.addEventListener('load', initPortfolioApp);
+      initPortfolioApp();
     }
   </script>
 
