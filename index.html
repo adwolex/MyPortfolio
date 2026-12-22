@@ -1202,7 +1202,7 @@
           <div class="flex-1 min-w-0 lg:px-4 xl:px-10">
             <!-- Visual 3-Column Project Grid (Default View) -->
             <section id="visualGridSection" aria-label="Selected Projects Visual Grid">
-              <div id="workGridContainer" class="flex flex-col gap-y-2" style=""><div class="project-row is-two">
+              <div id="workGridContainer" class="flex flex-col gap-y-2"><div class="project-row is-two">
             <article data-project-id="katlos-ai-glasses" tabindex="0" role="button" aria-label="Open Katlos AI Glasses case study" class="project-card  group cursor-pointer focus:outline-none">
               <div class="card-frame relative w-full aspect-[4/4.25] min-[540px]:aspect-auto min-[540px]:h-[245px] md:h-[295px] lg:h-[255px] xl:h-[280px] rounded-md overflow-hidden bg-surface border border-hairline">
 
@@ -2117,7 +2117,7 @@
         </button>
       </div>
 
-      <div id="flowGridContainer" class="sec-reveal sec-reveal-2 mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 hidden" style=""></div>
+      <div id="flowGridContainer" class="sec-reveal sec-reveal-2 mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 hidden" ></div>
     </section>
 
     <!-- 5. About Section (#about) — Focused Editorial Profile, Exact Collaborations & ADVOLV Mentorship -->
@@ -8571,12 +8571,13 @@
     document.getElementById('headerOs98Btn')?.addEventListener('click', () => {
       if (THEME_PRESETS.os98) {
         transitionTheme('os98');
-        
+        showToast(`Theme: OS 98`);
       }
     });
     document.getElementById('mobileHeaderOs98Btn')?.addEventListener('click', () => {
       if (THEME_PRESETS.os98) {
         transitionTheme('os98');
+        showToast(`Theme: OS 98`);
         
       }
     });
@@ -8618,7 +8619,14 @@
     function getEffectiveAssetSrc(rawPath) {
       if (!rawPath) return '';
       const cleanPath = String(rawPath).split('?')[0];
-      return LIVE_BLOB_URLS.get(cleanPath) || rawPath;
+      const fromMap = LIVE_BLOB_URLS.get(cleanPath);
+      if (fromMap) return fromMap;
+      if (cleanPath.startsWith('assets/')) {
+        const isVideo = /\.(webm|mp4|ogg)$/i.test(cleanPath);
+        const kind = isVideo ? 'video' : 'image';
+        return `https://res.cloudinary.com/mql9cys3/${kind}/upload/${cleanPath}`;
+      }
+      return rawPath;
     }
 
     function updateWATClock() {
